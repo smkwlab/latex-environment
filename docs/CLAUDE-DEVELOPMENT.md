@@ -75,6 +75,12 @@ The release branch contains only files needed by template users:
 The authoritative exclusion list is `NON_LATEX_ENVIRONMENT_FILES` in
 `.github/workflows/update-release-branch.yml`.
 
+The release branch is rebuilt from main on every push that changes a file it
+ships: the `paths-ignore` list on the push trigger mirrors
+`NON_LATEX_ENVIRONMENT_FILES`, so a push whose changes are all management
+files is ignored, and nothing gates the update beyond that. Running the
+workflow manually (`workflow_dispatch`) rebuilds the branch unconditionally.
+
 ## File Structure Conventions
 
 ### Core Files
